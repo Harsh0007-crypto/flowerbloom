@@ -1,0 +1,179 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-midnight-950: #070310;
+  --color-midnight-900: #0d061c;
+  --color-midnight-800: #160a2c;
+  --color-midnight-700: #231144;
+  --color-blush-200: #fbcfe8;
+  --color-blush-300: #f9a8d4;
+  --color-blush-400: #f472b6;
+  --color-champagne: #fde68a;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #070310;
+    color: #fdf2f8;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+}
+
+/* Soft ambient atmospheric glow */
+.bloom-backdrop {
+  background:
+    radial-gradient(circle at 50% 24%, rgba(244, 114, 182, 0.14) 0%, rgba(168, 85, 247, 0.06) 34%, transparent 64%),
+    radial-gradient(circle at 20% 80%, rgba(192, 132, 252, 0.12) 0%, transparent 50%),
+    radial-gradient(circle at 82% 76%, rgba(244, 114, 182, 0.11) 0%, transparent 48%),
+    linear-gradient(180deg, #070310 0%, #100722 48%, #180b2e 100%);
+}
+
+/* Luminous glass button */
+.bloom-glow-btn {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(244, 114, 182, 0.22) 0%, rgba(192, 132, 252, 0.2) 100%);
+  border: 1px solid rgba(249, 168, 212, 0.42);
+  box-shadow:
+    0 0 28px rgba(244, 114, 182, 0.22),
+    0 0 60px rgba(192, 132, 252, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease,
+    border-color 0.35s ease,
+    background 0.35s ease;
+}
+
+.bloom-glow-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.22) 50%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bloom-glow-btn:hover {
+  transform: translateY(-2px) scale(1.015);
+  border-color: rgba(251, 207, 232, 0.72);
+  box-shadow:
+    0 0 38px rgba(244, 114, 182, 0.38),
+    0 0 84px rgba(192, 132, 252, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.bloom-glow-btn:hover::before {
+  transform: translateX(120%);
+}
+
+.bloom-glow-btn:active {
+  transform: translateY(0) scale(0.99);
+}
+
+/* Frosted poetry card */
+.bloom-glass-card {
+  background: linear-gradient(155deg, rgba(24, 12, 46, 0.78) 0%, rgba(16, 8, 32, 0.88) 100%);
+  border: 1px solid rgba(249, 168, 212, 0.26);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow:
+    0 20px 55px rgba(5, 2, 14, 0.62),
+    0 0 36px rgba(244, 114, 182, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* Envelope 3D perspective helpers */
+.envelope-scene-perspective {
+  perspective: 1400px;
+}
+
+.envelope-flap {
+  transform-origin: top center;
+  transform-style: preserve-3d;
+}
+
+/* Subtle petal cursor and transition */
+.interactive-petal {
+  cursor: pointer;
+  transition: filter 0.35s ease;
+  outline: none;
+}
+
+.interactive-petal:hover {
+  filter: drop-shadow(0 0 16px rgba(251, 207, 232, 0.65)) brightness(1.09);
+}
+
+.interactive-petal:focus-visible {
+  filter: drop-shadow(0 0 20px rgba(253, 230, 138, 0.85)) brightness(1.12);
+}
+
+/* Butterfly wing flutter */
+@keyframes wingFlutterLeft {
+  0%,
+  100% {
+    transform: rotateY(0deg) scaleX(1);
+  }
+  50% {
+    transform: rotateY(58deg) scaleX(0.56);
+  }
+}
+
+@keyframes wingFlutterRight {
+  0%,
+  100% {
+    transform: rotateY(0deg) scaleX(1);
+  }
+  50% {
+    transform: rotateY(-58deg) scaleX(0.56);
+  }
+}
+
+.butterfly-wing-left {
+  transform-origin: right center;
+  animation: wingFlutterLeft var(--flap-duration, 0.42s) ease-in-out infinite;
+}
+
+.butterfly-wing-right {
+  transform-origin: left center;
+  animation: wingFlutterRight var(--flap-duration, 0.42s) ease-in-out infinite;
+}
+
+/* Gentle pulse for seed & aura */
+@keyframes auraBreath {
+  0%,
+  100% {
+    opacity: 0.48;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.82;
+    transform: scale(1.06);
+  }
+}
+
+.aura-breath {
+  animation: auraBreath 5.5s ease-in-out infinite;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .butterfly-wing-left,
+  .butterfly-wing-right,
+  .aura-breath {
+    animation: none;
+  }
+}
